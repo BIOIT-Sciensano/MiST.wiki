@@ -1,0 +1,15 @@
+#### Getting started
+
+- [Home & getting started](home)
+- [Installation](installation)
+- [Tutorial](tutorial)
+
+#### Creating databases
+
+- [Downloading schemes](downloading-schemes)
+- [Indexing schemes](indexing-schemes)
+
+#### Running & output
+
+- [Running MiST](running-mist)
+- [Building phylogenies](phylogenies)
