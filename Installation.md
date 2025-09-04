@@ -49,8 +49,8 @@ pip install mist_typing
 ### Installing MiST from source
 
 ```
-git clone https://github.com/<username>/mist_typing.git
-cd mist_typing
+git clone https://github.com/BioinformaticsPlatformWIV-ISP/MiST.git
+cd MiST
 virtualenv mist_env --python=python3.11
 source mist_env/bin/activate
 pip install .
