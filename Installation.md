@@ -15,7 +15,7 @@ mkdir mist
 cd mist
 pixi init
 pixi config set default-channels '["conda-forge", "bioconda"]'
-pixi add mist
+pixi add mist_typing
 ```
 
 -----
