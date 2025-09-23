@@ -10,7 +10,7 @@ Start by installing the tool and its dependencies using the [installation instru
 
 To check the installation:
 ```bash
-mist_query --version
+mist --version
 ```
 
 ### 2. Downloading a scheme
@@ -24,28 +24,30 @@ Instructions on how to download the schemes are provided [here](downloading-sche
 Afterwards, an index has to be created, which requires locus FASTA files and optionally a profiles TSV file.
 
 ```
-mist_index --fasta abcZ.fasta adk.fasta aroE.fasta fumC.fasta gdh.fasta -o mlst_neisseria
+mist index abcZ.fasta adk.fasta aroE.fasta fumC.fasta gdh.fasta -o mlst_neisseria
 ```
 
 For details, see [Indexing schemes](Indexing-schemes).
 
-### 4. Querying the scheme
+### 4. Calling alleles
 
 Once the scheme is indexed, you can query assemblies (FASTA format) against it.
 Minimal example:
 
 ```bash
-mist_query --db mlst_neisseria --fasta input_contigs.fasta
+mist call --db mlst_neisseria --fasta input_contigs.fasta
 ```
 
-With TSV output, JSON, and logs:
+With TSV output, JSON, log, and intermediate Minimap2 output:
 
 ```bash
-mist_query --db mlst_neisseria \
-           --fasta input_contigs.fasta \
-           --out-tsv results.tsv \
-           --out-dir results/ \
-           --threads 8
+mist call --db mlst_neisseria \
+          --fasta input_contigs.fasta \
+          --out-tsv results/results.tsv \
+          --out-dir results/ \
+          --log results/log.txt \
+          --keep-minimap2 \
+          --threads 8
 ```
 
 For details, see [Running MiST](running-mist).
@@ -60,14 +62,14 @@ Typical output directory:
 results/
 ├── mist.json              # Main JSON output
 ├── results.tsv            # (optional) tabular results
-├── mist.log               # verbose log file
+├── mist.log               # (optional) log file
 ├── minimap2_parsed.tsv    # (optional) alignments
 └── novel_alleles/         # novel allele FASTAs (if detected)
 ```
 
 * JSON: contains allele calls, best profile match, and metadata
 * TSV: simple tabular format (locus, allele, is_novel)
-* Logs: useful for debugging and reproducibility
+* Logs: useful for debugging and traceability
 
 For details, see: [Running MiST](running-mist) or follow the [Tutorial](tutorial).
 

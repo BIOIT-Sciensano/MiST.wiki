@@ -9,13 +9,13 @@ The only required options are `--db` and `--fasta`.
 ### Minimal example
 
 ```bash
-mist_query --db neisseria/mlst --fasta input_contigs.fasta
+mist call --db neisseria/mlst --fasta input_contigs.fasta
 ```
 
 ### Extended example (with multiple options and 8 threads)
 
 ```bash
-mist_query \
+mist call \
   --db neisseria/mlst \
   --fasta input_contigs.fasta \
   --out-tsv alleles.tsv \
@@ -28,25 +28,26 @@ mist_query \
 The following options are available:
 
 ```
-options:
-  -h, --help            show this help message and exit
-  -f FASTA, --fasta FASTA
-                        Input FASTA path (required)
-  -d DB, --db DB        Database path (required)
-  -o OUT_JSON, --out-json OUT_JSON
-                        JSON output file (default: mist.json)
-  --out-tsv OUT_TSV     TSV output file
-  --out-dir OUT_DIR     Output directory
-  --export-novel        Create FASTA files for (potential) novel alleles
-  --keep-minimap2       Store the minimap2 output
-  -t THREADS, --threads THREADS
-                        Nb. of threads to use (default: 1)
-  --min-id-novel MIN_ID_NOVEL
-                        Minimum % identity for novel alleles
-  -m {all,first,longest}, --multi {all,first,longest} 
-                        Strategy to handle multiple perfect hits (default: longest)
-  --loci LOCI           Limit the detection to these loci (mainly used for debugging)
-  --version             Print version and exit
+Usage: mist call [OPTIONS]
+
+  Calls alleles from a FASTA file.
+
+Options:
+  -f, --fasta FILE                Input FASTA path  [required]
+  -d, --db PATH                   Database path  [required]
+  -o, --out-json PATH             JSON output file
+  -t, --threads INTEGER           Number of threads to use  [default: 1]
+  --out-tsv PATH                  TSV output file
+  --out-dir PATH                  Output directory
+  --export-novel                  Create FASTA files for (potential) novel alleles
+  --keep-minimap2                 Store the minimap2 output
+  --min-id-novel INTEGER          Minimum % identity for novel alleles [default: 99]
+  -m, --multi [all|first|longest]
+                                  Strategy to handle multiple perfect hits [default: all]
+  --loci TEXT                     Limit to these loci, provided as comma seperated string (e.g., 'abcZ,fumC')
+  --debug                         Enable debug mode
+  --log PATH                      Save log to this file
+  --help                          Show this message and exit
 ```
 
 -----
@@ -73,11 +74,11 @@ If the `--out-tsv` option is set, an additional TSV file is generated with the f
 
 ### Additional outputs
 
-If the `--out-dir` options is set, additional output files will be stored in this directory.
+If the `--out-dir` options is set, additional output files will be stored in this directory (if enabled).
 
 ```
 results/
-├── mist.log              # verbose logging and executed commands
+├── mist.log              # Log file
 ├── minimap2_parsed.tsv   # parsed Minimap2 alignments (if --keep-minimap2 is set)
 └── novel_alleles/        # FASTA files of novel alleles
     ├── gdh_n462f8f.fasta # The name corresponds to the locus name followed by the sequence hash

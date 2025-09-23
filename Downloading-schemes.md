@@ -10,7 +10,7 @@ MiST provides helper scripts to download schemes from common sources.
 The general command to download a scheme is:
 
 ```bash
-mist_download --downloader {SOURCE} --url {URL} --output scheme_out
+mist download --downloader {SOURCE} --url {URL} --output scheme_out
 ```
 
 ## Options
@@ -41,7 +41,7 @@ MiST downloads schemes directly from the EnteroBase FTP site.
 ### Example command
 
 ```bash
-mist_download \
+mist download \
   --downloader enterobase \
   --url https://enterobase.warwick.ac.uk/schemes/Escherichia.Achtman7GeneMLST/ \
   --output enterobase_ecoli_mlst_achtman \
@@ -80,7 +80,7 @@ https://rest.pubmlst.org/db/pubmlst_abaumannii_seqdef/schemes
 ### Example command
 
 ```bash
-mist_download \
+mist download \
   --downloader bigsdb \
   --url https://rest.pubmlst.org/db/pubmlst_abaumannii_seqdef/schemes/1 \
   --output pubmlst_abaumannii_mlst \
@@ -112,7 +112,7 @@ client_credentials
 ### 2. Example command
 
 ```bash
-mist_download \
+mist download \
   --downloader bigsdb_auth \
   --url https://rest.pubmlst.org/db/pubmlst_abaumannii_seqdef/schemes/1 \ 
   --token_dir /path/to/.bigsdb_tokens \
@@ -141,7 +141,7 @@ The available schemes and corresponding URLs can be found [here](https://cgmlst.
 ### Example command
 
 ```bash
-mist_download \
+mist download \
   --downloader cgmlstorg \
   --url https://www.cgmlst.org/ncs/schema/Banthracis5268/ \
   --output cgmlstorg_banthracis \

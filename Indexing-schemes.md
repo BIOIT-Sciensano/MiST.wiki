@@ -4,7 +4,7 @@ allele combinations with sequence types.
 
 FASTA input can be provided in two ways:
 
-- Directly with `--fasta` (one or more FASTA files, supports wildcards)
+- As command line arguments (one or more FASTA files, supports wildcards)
 - Via a text file listing FASTA file paths with `--fasta-list`
 
 ## Input format
@@ -39,38 +39,30 @@ ST      dnaA    fusA    gyrB    leuS    pyrG    rplB    rpoB    clonal_complex
 
 ### Multiple FASTA files (no profiles)
 ```bash
-mist_index --fasta abcZ.fasta adk.fasta aroE.fasta fumC.fasta gdh.fasta -o mlst_neisseria 
+mist index abcZ.fasta adk.fasta aroE.fasta fumC.fasta gdh.fasta -o mlst_neisseria 
 ```
 
 ### Wildcard FASTA input with profiles TSV
 ```bash
-mist_index --fasta *.fasta --profiles profiles.tsv -o mlst_neisseria
+mist index *.fasta --profiles profiles.tsv -o mlst_neisseria
 ```
 
 ### FASTA list with 16 threads
 ```bash
-mist_index --fasta-list fasta_files.txt --profiles profiles.tsv -o mlst_neisseria --threads 16
+mist index --fasta-list fasta_files.txt --profiles profiles.tsv -o mlst_neisseria --threads 16
 ```
 
 ## Options
 
 ```
--h, --help          Show this help message and exit
--f FASTA [FASTA ...], --fasta FASTA [FASTA ...]
-                    Input FASTA path(s)
--l FASTA_LIST, --fasta-list FASTA_LIST
-                    List with input FASTA path(s)
--p PROFILES, --profiles PROFILES
-                    TSV file with profiles
--o OUTPUT, --output OUTPUT
-                    Output directory
--c CUTOFF, --cutoff CUTOFF
-                    Clustering cutoff
--t THREADS, --threads THREADS
-                    Nb. of threads to use
---log               Save log to 'mist.log' in the output directory
---debug             Enable debug logging
---version           Print version and exit
+  -l, --fasta-list PATH  List with input FASTA path(s)
+  -p, --profiles PATH    TSV file with profiles
+  -o, --output PATH      Output directory  [required]
+  -c, --cutoff INTEGER   Clustering cutoff  [default: 95]
+  -t, --threads INTEGER  Number of threads to use  [default: 1]
+  --debug                Enable debug mode
+  --log PATH             Save log to this file
+  --help                 Show this message and exit
 ```
 
 ### Clustering cut-off
@@ -96,15 +88,15 @@ mlst_neisseria/
 ├── pgm/
 ├── loci_repr.fasta       # Representative allele sequences
 ├── loci_repr.fasta.mni   # Minimap2 index of representative alleles
-├── loci.txt              # List of all locus names
-└── mist_db.json          # Database JSON (used by MiST)
+└── loci.txt              # List of all locus names
 ```
 
 Within each **locus directory**:
 
 ```
 abcZ/
-├── abcZ.fasta              # All allele sequences
-├── abcZ-clustered.fasta    # Representative sequences per cluster
+├── abcZ.fasta                 # All allele sequences
+├── abcZ-clustered.fasta       # Representative sequences per cluster
 ├── abcZ-clustered.fasta.clstr # CD-HIT cluster assignments
+└── mist_db.json               # MiST database file 
 ```

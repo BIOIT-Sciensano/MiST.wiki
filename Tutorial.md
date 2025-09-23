@@ -5,7 +5,7 @@ This tutorial demonstrates how to download, index, and query the *Acinetobacter 
 Download the *A. baumannii* MLST scheme from `PubMLST.org`.
 
 ```bash
-mist_download \
+mist download \
   --downloader bigsdb \
   --url https://rest.pubmlst.org/db/pubmlst_abaumannii_seqdef/schemes/1 \
   --output mlst \
@@ -15,7 +15,6 @@ mist_download \
 After completion, the `mlst` directory will contain:
 ```
 fasta_list.txt
-mist.log
 Oxf_cpn60.fasta
 Oxf_gdhB.fasta
 Oxf_gltA.fasta
@@ -31,29 +30,29 @@ profiles.tsv
 Build an index from the downloaded scheme:
 
 ```
-mist_index \
-  --fasta mlst/*.fasta \
-  -p mlst/profiles.tsv \
+mist index \
+  mlst/*.fasta \
+  --profiles mlst/profiles.tsv \
   --output mlst_idx
 ```
 
 The `mlst_idx` directory should now contain:
 
 ```
-loci_repr.fasta
-loci_repr.fasta.mni
-loci.txt
-Oxf_cpn60
-Oxf_gdhB
-Oxf_gltA
-Oxf_gpi
-Oxf_gyrB
-Oxf_recA
-Oxf_rpoD
-profiles.tsv
+├── loci_repr.fasta
+├── locirepr.fasta.mni
+├── loci.txt
+├── Oxf_cpn60/
+├── Oxf_gdhB/
+├── Oxf_gltA/
+├── Oxf_gpi/
+├── Oxf_gyrB/
+├── Oxf_recA/
+├── Oxf_rpoD/
+└── profiles.tsv
 ```
 
-### 3. Query the scheme
+### 3. Call alleles
 
 Download an *A. baumannii* genome from ENA/NCBI (or use your own FASTA file):
 
@@ -62,10 +61,10 @@ curl -L -o GCA_900020545.1.fasta \
   "https://www.ebi.ac.uk/ena/browser/api/fasta/GCA_900020545.1?download=true&gzip=false"
 ```
 
-Run the query:
+Call the alleles:
 
 ```bash
-mist_query \
+mist call \
   --db mlst_idx/ \
   --fasta GCA_900020545.1.fasta \
   --out-json results.json \

@@ -62,12 +62,12 @@ This method ensures you get the most recent updates and bug fixes.
 
 ## Verifying the installation
 
-After installation, `mist_query` should be available in the `PATH`. The following command can be used to verify that 
+After installation, `mist` should be available in the `PATH`. The following command can be used to verify that 
 the installation was successful.
 
 ```
-mist_index --version # checks the dependencies required for indexing
-mist_query --version # checks the dependencies required for querying
+mist --version  # Check if the tool is available
+mist --help     # List available commands
 ```
 
 **Note:** MLST and cgMLST databases are not included in the installation and must be downloaded separately, see 
