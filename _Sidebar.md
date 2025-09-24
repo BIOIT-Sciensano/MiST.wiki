@@ -6,6 +6,7 @@
 
 #### Creating databases
 
+- [Listing available schemes](listing-schemes)
 - [Downloading schemes](downloading-schemes)
 - [Indexing schemes](indexing-schemes)
 

@@ -4,6 +4,8 @@ This tutorial demonstrates how to download, index, and query the *Acinetobacter 
 
 Download the *A. baumannii* MLST scheme from `PubMLST.org`.
 
+Note: You can retrieve download URLs of schemes with the `mist list` command ([Listing available schemes](listing-schemes)).
+
 ```bash
 mist download \
   --downloader bigsdb \
