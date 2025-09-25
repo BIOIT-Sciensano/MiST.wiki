@@ -16,6 +16,7 @@ cd mist
 pixi init .
 pixi project channel add bioconda
 pixi add mist_typing
+pixi run mist --help
 ```
 
 -----
