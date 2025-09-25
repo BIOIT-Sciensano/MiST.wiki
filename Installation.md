@@ -13,8 +13,8 @@ Alternatively, faster package managers such as `mamba` or `pixi` can be used.
 ```bash
 mkdir mist
 cd mist
-pixi init
-pixi config set default-channels '["conda-forge", "bioconda"]'
+pixi init .
+pixi project channel add bioconda
 pixi add mist_typing
 ```
 
