@@ -40,6 +40,7 @@ Once the scheme is downloaded, create a MiST index:
 ```bash
 mist index \
   --fasta-list kleb_scgmlst_s/fasta_list.txt \
+  --profiles kleb_scgmlst_s/profiles.tsv \
   --output kleb_scgmlst_s-index \
   --threads 8
 ```
