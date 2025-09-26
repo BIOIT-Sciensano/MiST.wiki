@@ -14,3 +14,7 @@
 
 - [Running MiST](running-mist)
 - [Building phylogenies](phylogenies)
+
+#### Example use cases
+
+- [*Klebsiella* LINcodes](lincodes)
