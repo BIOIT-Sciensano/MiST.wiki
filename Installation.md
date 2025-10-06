@@ -3,9 +3,7 @@
 MiST and all associated dependencies can be installed through `conda`.
 
 ```bash
-conda create -n mist python=3.11
-conda activate mist
-conda install bioconda::mist_typing -c bioconda -c conda-forge
+conda create -n mist_env -c conda-forge -c bioconda python=3.11 mist_typing
 ```
 
 Alternatively, faster package managers such as `mamba` or `pixi` can be used. 
