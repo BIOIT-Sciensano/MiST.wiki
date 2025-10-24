@@ -79,6 +79,8 @@ If the `--out-tsv` option is set, an additional TSV file is generated with the f
 - `closest_alleles`: Closest alleles (only for novel alleles!)
 - `tags`: tags (see below)
 
+If multiple matches are found, the corresponding values are listed, separated by semicolons (`;`).
+
 ### Additional outputs
 
 If the `--out-dir` options is set, additional output files will be stored in this directory (if enabled).
