@@ -70,7 +70,14 @@ If the `--out-tsv` option is set, an additional TSV file is generated with the f
 
 - `locus`: target locus
 - `allele`: detected allele
+- `length`: length of the detected sequence
+- `contig`: contig on which the locus was detected
+- `start`: start position in the contig
+- `end`: end position in the contig
+- `strand`: strand on which the locus was detected
 - `is_novel`: whether the allele is novel (boolean)
+- `closest_alleles`: Closest alleles (only for novel alleles!)
+- `tags`: tags (see below)
 
 ### Additional outputs
 
@@ -122,6 +129,7 @@ the table below
 |--------|------------------------------------------------------------------------------------------------|
 | ABSENT | The locus is likely absent, as no seed alignment was found.                                    |
 | EDGE   | The detected allele is located at the end of a contig and is therefore incomplete.             |
+| EXACT  | Exact match to the sequence in the database.                                                   |
 | INDEL  | The locus is present, but the allele length does not match any known sequence in the database. |
 | NOVEL  | A potential novel allele has been detected that is not present in the current database.        |
 
@@ -130,16 +138,18 @@ the table below
 If a novel allele is detected, the corresponding sequence is included in the JSON output and written to a FASTA file 
 (if --export-novel is set).
 
+Alleles flagged as potential novel alleles are assigned a unique hash derived from their full sequence. The hash is generated using the SHA-1 algorithm applied to the lowercase version of the sequence in the forward-strand orientation.
+
 📌 **Disclaimer**: It is strongly recommended to submit the valid novel alleles to the underlying databases.
 
 Example (sequence truncated for clarity):
 
 ```json
 {
-  "allele_str": "n462f8f",
+  "allele_str": "*462f",
   "allele_results": [
     {
-      "allele": "n462f8f",
+      "allele": "*462f",
       "alignment": {
     "seq_id": "gi|77358697|ref|NC_003112.2|",
         "start": 1419413,
