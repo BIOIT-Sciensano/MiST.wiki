@@ -5,7 +5,7 @@ enterocolitica* strains using MiST and the **EnteroBase cgMLST scheme**.
 
 This example uses data from [Savin et al. (2025)](https://pubmed.ncbi.nlm.nih.gov/40613128/), which describes a cross-border *Yersinia enterocolitica* 
 outbreak.
-A *Y. enterocolitica* reference genome is also included as an **outgroup**.
+A *Y. enterocolitica* reference genome is also included as an **outgroup** (GCA_000253175.1).
 
 Download the assemblies using curl:
 
