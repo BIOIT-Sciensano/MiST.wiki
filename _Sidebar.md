@@ -18,3 +18,4 @@
 #### Example use cases
 
 - [*Klebsiella* LINcodes](lincodes)
+- [Phylogenomic investigation](Phylogenomic-investigation-of-Yersinia-enterolitica)
