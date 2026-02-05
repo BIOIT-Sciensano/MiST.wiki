@@ -16,18 +16,25 @@ mist download --downloader {SOURCE} --url {URL} --output scheme_out
 ## Options
 
 ```
-options:
-  -h, --help            show this help message and exit
-  -u URL, --url URL     URL of the scheme
-  -o OUTPUT, --output OUTPUT
-                        Output directory
-  -p, --include-profiles
-                        Download the profiles
-  -d {cgmlstorg,enterobase,bigsdb,bisdb_auth}, --downloader {cgmlstorg,enterobase,bigsdb,bisdb_auth}
-                        Downloader
-  -k DIR_TOKENS, --dir-tokens DIR_TOKENS
-                        Directory with access tokens
+Options:
+  --url TEXT                      URL to download from.  [required]
+  -o, --output PATH               Output directory  [default: mist_download]
+  -p, --include-profiles          Download the profiles
+  -d, --downloader [cgmlstorg|enterobase|bigsdb|bigsdb_auth]
+                                  Downloader  [required]
+  --dir-tokens PATH               Directory with access tokens  [default:
+                                  /scratch/temp/bebog/.bigsdb_tokens]
+  --key-name TEXT                 Key name  [default: PubMLST]
+  --site TEXT                     Site  [default: PubMLST]
+  --debug                         Enable debug mode
+  --log PATH                      Save log to this file
+  --help                          Show this message and exit.
+
 ```
+
+The currently supported values for the site option are `PubMLST` and `Pasteur`.
+The `--key-name` should correspond to the value in the `access_tokens` file in the token directory.
+
 
 -----
 
