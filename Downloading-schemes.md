@@ -29,7 +29,6 @@ Options:
   --debug                         Enable debug mode
   --log PATH                      Save log to this file
   --help                          Show this message and exit.
-
 ```
 
 The currently supported values for the site option are `PubMLST` and `Pasteur`.
