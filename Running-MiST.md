@@ -133,6 +133,7 @@ the table below
 | EDGE   | The detected allele is located at the end of a contig and is therefore incomplete.             |
 | EXACT  | Exact match to the sequence in the database.                                                   |
 | INDEL  | The locus is present, but the allele length does not match any known sequence in the database. |
+| MULTI  | Multiple exact matches are found (see also the `--multi` parameter).                           |  
 | NOVEL  | A potential novel allele has been detected that is not present in the current database.        |
 
 ### Novel alleles
