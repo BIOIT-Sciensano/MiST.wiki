@@ -55,14 +55,16 @@ mist index --fasta-list fasta_files.txt --profiles profiles.tsv -o mlst_neisseri
 ## Options
 
 ```
-  -l, --fasta-list PATH  List with input FASTA path(s)
-  -p, --profiles PATH    TSV file with profiles
-  -o, --output PATH      Output directory  [required]
-  -c, --cutoff INTEGER   Clustering cutoff  [default: 95]
-  -t, --threads INTEGER  Number of threads to use  [default: 1]
-  --debug                Enable debug mode
-  --log PATH             Save log to this file
-  --help                 Show this message and exit
+  -l, --fasta-list PATH   List with input FASTA path(s)
+  -p, --profiles PATH     TSV file with profiles
+  -o, --output PATH       Output directory  [required]
+  -c, --cutoff INTEGER    Clustering cutoff  [default: 95]
+  -t, --threads INTEGER   Number of threads to use  [default: 1]
+  --build-profile-index   Build a profile index for fast ST lookups, only recommended for large (e.g. cgMLST) schemes
+  --chunk-size INTEGER    Nb. of profile rows to process at once when building the profile index  [default: 25000]
+  --debug                 Enable debug mode
+  --log PATH              Save log to this file
+  --help                  Show this message and exit
 ```
 
 ### Clustering cut-off
@@ -72,6 +74,15 @@ redundancy.
 
 - Lowering the cutoff (minimum 80%) can speed up indexing and querying
 - However, reducing the cutoff may decrease allele calling accuracy
+
+### Profile index (`--build-profile-index`)
+
+By default, `mist call` matches detected alleles against `profiles.tsv` by scanning the file directly. This is simple 
+and fast enough for regular MLST and smaller cgMLST schemes. **For large cgMLST schemes** with tens of thousands of 
+profiles, use `--build-profile-index` to build an inverted, disk-backed index (`profile_index/`) during indexing. 
+This adds a one-time cost to `mist index` but enables near-instant profile matching during `mist call`.
+The `--chunk-size` and `-t/--threads` options control the memory and parallelism trade-off during index construction and
+generally do not need to be changed from their defaults.
 
 ## Output structure
 
