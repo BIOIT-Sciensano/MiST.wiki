@@ -121,7 +121,7 @@ client_credentials
 mist download \
   --downloader bigsdb_auth \
   --url https://rest.pubmlst.org/db/pubmlst_abaumannii_seqdef/schemes/1 \ 
-  --token_dir /path/to/.bigsdb_tokens \
+  --dir-tokens /path/to/.bigsdb_tokens \
   --key-name PubMLST \
   --site PubMLST
 ```
